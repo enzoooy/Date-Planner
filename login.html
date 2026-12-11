@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- 
+    =============================================
+    HEAD SECTION
+    This is where we set up the page settings
+    and load fonts/styles
+    =============================================
+  -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login Page</title>
+
+  <!-- Loading a Google Font (free) for nice typography -->
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+
+    /* CSS Variables — store colors in one place so you can reuse them */
+    :root {
+      --black: #010111;
+      --white: #f5f5f3;
+      --gray:  #6b6b6b;
+      --border: #2a2a2a;
+    }
+
+    /* * means "apply to everything on the page" */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box; /* makes sizing more predictable */
+    }
+
+    /* Style the <body> — the whole page background */
+    body {
+      background-color: var(--black);
+      color: var(--white);
+      font-family: 'DM Mono', monospace;
+      min-height: 100vh;          /* fill full screen height */
+      display: flex;              /* flexbox: centers children */
+      align-items: center;        /* center vertically */
+      justify-content: center;    /* center horizontally */
+    }
+
+    /* The white vertical line on the left side */
+    .accent-line {
+      position: fixed;    /* stays in place when you scroll */
+      left: 40px;
+      top: 0;
+      width: 1px;
+      height: 100vh;
+      background: var(--border);
+    }
+
+    /* The main card / box that holds the login form */
+    .card {
+      width: 100%;
+      max-width: 420px;   /* never wider than 420px */
+      padding: 48px;
+      border: 1px solid var(--border);
+      position: relative;
+      animation: fadeUp 0.6s ease both; /* plays the animation below */
+    }
+
+    /* Decorative corner marks on the card */
+    .card::before,
+    .card::after {
+      content: '';                    /* required to show pseudo-elements */
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-color: var(--white);
+      border-style: solid;
+    }
+    .card::before {
+      top: -1px; left: -1px;
+      border-width: 1px 0 0 1px;     /* only top and left borders */
+    }
+    .card::after {
+      bottom: -1px; right: -1px;
+      border-width: 0 1px 1px 0;     /* only bottom and right borders */
+    }
+
+    /* Small label at the top of the card */
+    .label {
+      font-size: 10px;
+      letter-spacing: 0.2em;         /* space out the letters */
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 32px;
+    }
+
+    /* Big heading text */
+    h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 38px;
+      font-weight: 400;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    /* Subtitle under heading */
+    .subtitle {
+      font-size: 12px;
+      color: var(--gray);
+      margin-bottom: 40px;
+    }
+
+    /* Each label + input group */
+    .field {
+      margin-bottom: 24px;
+    }
+
+    /* The label text above an input */
+    .field label {
+      display: block;         /* puts it on its own line */
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 10px;
+    }
+
+    /* The text input box */
+    .field input {
+      width: 100%;            /* fill the full width */
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--border);  /* underline style */
+      padding: 10px 0;
+      color: var(--white);
+      font-family: 'DM Mono', monospace;
+      font-size: 14px;
+      outline: none;          /* removes default blue focus ring */
+      transition: border-color 0.2s; /* smooth color change on focus */
+    }
+
+    /* When the user clicks an input (:focus) */
+    .field input:focus {
+      border-bottom-color: var(--white);
+    }
+
+    /* Row that holds the "remember me" checkbox and "forgot" link */
+    .extras {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 32px;
+      font-size: 11px;
+    }
+
+    /* The checkbox + its label */
+    .remember {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--gray);
+      cursor: pointer;        /* shows hand cursor on hover */
+    }
+
+    /* Custom checkbox styling */
+    .remember input[type="checkbox"] {
+      appearance: none;       /* remove default browser style */
+      width: 14px;
+      height: 14px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      position: relative;
+    }
+
+    /* The checkmark when checkbox is checked */
+    .remember input[type="checkbox"]:checked::after {
+      content: '✓';
+      position: absolute;
+      top: -2px; left: 1px;
+      font-size: 12px;
+      color: var(--white);
+    }
+
+    /* "Forgot password?" link */
+    .forgot {
+      color: var(--gray);
+      text-decoration: none;
+      font-size: 11px;
+      transition: color 0.2s;
+    }
+    .forgot:hover {
+      color: var(--white);
+    }
+
+    /* The login button */
+    .btn {
+      width: 100%;
+      padding: 16px;
+      background: var(--white);   /* white button on black background */
+      color: var(--black);
+      border: none;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    /* Button hover effect */
+    .btn:hover {
+      opacity: 0.85;
+    }
+
+    /* Button press effect */
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    /* The "sign up" line at the bottom */
+    .signup {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--gray);
+    }
+
+    /* The clickable link inside .signup */
+    .signup a {
+      color: var(--white);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1px;
+      transition: border-color 0.2s;
+    }
+    .signup a:hover {
+      border-color: var(--white);
+    }
+
+    /* 
+      ANIMATION
+      fadeUp: starts invisible and 20px below, moves up to normal position
+    */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+  <!-- 
+    =============================================
+    HTML (CONTENT)
+    HTML is the structure — the actual elements
+    on the page. Think of it like building blocks.
+    =============================================
+  -->
+
+  <!-- Decorative left line -->
+  <div class="accent-line"></div>
+
+  <!-- Main login card -->
+  <div class="card">
+
+    <!-- Small label at top -->
+    <p class="label">Welcome back</p>
+
+    <!-- Page heading -->
+    <h1>Sign<br> In</h1>
+    <p class="subtitle">Enter your credentials to continue</p>
+
+    <!-- 
+      FORM — groups all the inputs together.
+      onsubmit="return handleLogin(event)" calls our JS function when submitted.
+    -->
+    <form onsubmit="return handleLogin(event)">
+
+      <!-- Email field -->
+      <div class="field">
+        <!-- 'for' links label to input via matching 'id' -->
+        <label for="email">Email address</label>
+        <input 
+          type="email"        
+          id="email"          
+          placeholder="you@example.com"
+          required            
+        />
+        <!-- type="email" auto-validates email format -->
+        <!-- required means the form won't submit if empty -->
+      </div>
+
+      <!-- Password field -->
+      <div class="field">
+        <label for="password">Password</label>
+        <input 
+          type="password"     
+          id="password"
+          placeholder="••••••••"
+          required
+        />
+        <!-- type="password" hides the characters -->
+      </div>
+
+      <div class="extras">
+        <label class="remember">
+          <input type="checkbox" id="remember" />
+          Remember me
+        </label>
+        <a href="#" class="forgot">Forgot password?</a>
+      </div>
+
+      <button type="submit" class="btn">Sign In →</button>
+
+    </form>
+
+    <p class="signup">
+      Don't have an account? <a href="signup.html">Create one</a>
+    </p>
+
+  </div><!-- end .card -->
+
+  <script>
+    
+    function handleLogin(event) {
+      event.preventDefault();
+
+      
+      const email    = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+
+     
+      const validEmail    = 'user@example.com';
+      const validPassword = 'password123';
+
+      if (email === validEmail && password === validPassword) {
+        
+        const btn = document.querySelector('.btn');
+        btn.textContent = '✓ Log In';
+        btn.style.background = '#4CAF50';  // green
+        btn.style.color = '#fff';
+      }
+
+  
+      return false;
+    }
+  </script>
+
+</body>
+</html>
